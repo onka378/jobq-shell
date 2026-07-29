@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -u
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+JOBQ_HOME="$(cd "$SCRIPT_DIR/.." && pwd)"
+# shellcheck source=../lib/jobq.sh
+. "$JOBQ_HOME/lib/jobq.sh"
+
+main() {
+  local cmd="${1:-}"
+  case "$cmd" in
+    add)
+      shift
+      add_job "$*"
+      ;;
+    claim)
+      shift
+      claim_next "${1:-}"
+      ;;
+    done)
+      shift
+      complete_job "${1:-}"
+      ;;
+    list)
+      shift
+      list_jobs "${1:-pending}"
+      ;;
+    status)
+      show_status
+      ;;
+    help|--help|-h|"")
+      usage
+      ;;
+    *)
+      printf 'jobq: unknown command: %s\n' "$cmd" >&2
+      usage >&2
+      return 2
+      ;;
+  esac
+}
+
+main "$@"
