@@ -1,0 +1,6 @@
+{
+  "queue_root": ".jobq",
+  "max_attempts": 3,
+  "claim_timeout_seconds": 300,
+  "default_owner": "local"
+}
